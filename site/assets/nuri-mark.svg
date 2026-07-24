@@ -1,10 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" role="img" aria-label="Nuri Developments mark">
-  <!-- Left face -->
-  <path d="M60 8 L12 92 L60 76 Z" fill="#ac9068"/>
-  <!-- Right face -->
-  <path d="M60 8 L108 92 L60 76 Z" fill="#c6ab86"/>
-  <!-- Amber ridge line at the peak -->
-  <path d="M60 8 L60 76" stroke="#b5732a" stroke-width="2" fill="none"/>
-  <!-- Base reflection -->
-  <path d="M12 92 L60 76 L108 92 L60 104 Z" fill="none" stroke="#b09a6d" stroke-width="1.2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 112" role="img" aria-label="Nuri Developments mark">
+  <!-- Pyramid, split down the centre ridge: left face in shadow, right face lit -->
+  <path d="M60 6 L14 90 L60 74 Z" fill="#ab9068" stroke="#8a7145" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M60 6 L106 90 L60 74 Z" fill="#c7ac87" stroke="#8a7145" stroke-width="0.9" stroke-linejoin="round"/>
+  <!-- Amber ridge running down from the apex -->
+  <path d="M60 6 L60 74" stroke="#b5732a" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Pale reflection below the base -->
+  <path d="M14 90 L60 74 L106 90 L60 106 Z" fill="#fdfcf8" stroke="#b09a6d" stroke-width="0.9" stroke-linejoin="round"/>
 </svg>
