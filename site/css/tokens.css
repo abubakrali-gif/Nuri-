@@ -1,31 +1,32 @@
 /* ==========================================================================
-   Design Tokens — Nairobi Real Estate
+   Design Tokens — Nuri Developments (Nairobi)
    Style: Elegant Minimalism (Glassmorphism accents) for a premium property brand
-   Palette: warm charcoal + gold accent + warm white (Luxury/Premium Brand family)
+   Palette: matched to the Nuri Developments mark — deep coffee brown, warm
+   tan, amber accent — plus warm white (Luxury/Premium Brand family)
    Typography: Cinzel (display/serif) + Josefin Sans (body/sans)
    ========================================================================== */
 
 :root {
   /* Color — light (default) */
-  --color-primary: #1c1917;
+  --color-primary: #3d2b1a;
   --color-on-primary: #ffffff;
-  --color-secondary: #44403c;
+  --color-secondary: #6b4a2b;
   --color-on-secondary: #ffffff;
-  --color-accent: #a16207;
-  --color-accent-soft: #d4a039;
+  --color-accent: #b5732a;
+  --color-accent-soft: #d9a45c;
   --color-on-accent: #ffffff;
-  --color-background: #faf9f7;
-  --color-foreground: #1c1917;
+  --color-background: #faf8f5;
+  --color-foreground: #2a1d12;
   --color-card: #ffffff;
-  --color-card-foreground: #1c1917;
-  --color-muted: #f0ede8;
-  --color-muted-foreground: #6b6459;
-  --color-border: #e2ddd4;
+  --color-card-foreground: #2a1d12;
+  --color-muted: #f1ece4;
+  --color-muted-foreground: #6f6255;
+  --color-border: #e4dbcd;
   --color-destructive: #b3261e;
   --color-on-destructive: #ffffff;
   --color-success: #2f6f4e;
-  --color-ring: #a16207;
-  --color-overlay: rgba(28, 25, 23, 0.55);
+  --color-ring: #b5732a;
+  --color-overlay: rgba(42, 29, 18, 0.55);
   --color-glass: rgba(255, 255, 255, 0.72);
   --color-glass-border: rgba(255, 255, 255, 0.4);
 
