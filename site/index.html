@@ -38,11 +38,24 @@
   <main id="main">
     <section class="hero">
       <div class="hero-scene">
-        <div class="hero-skyline" aria-hidden="true">
-          <svg viewBox="0 0 1440 320" preserveAspectRatio="none" role="presentation">
-            <path fill="#0f0c17" opacity="0.9" d="M0 320V180l40-10v40l30-20v-30l35 5v50l25-15v-60l45 10v70l20-10v-90l55 20v70l30-30v-40l40 15v55l60-25v-60l35 20v65l50-10v-95l70 30v65l25-15v-40l45 10v45l60-20v-70l40 15v75l30-10v-50l55 20v40l40-15v-60l65 25v50l30-20v-35l50 15v40l45-25v-70l60 20v75l35-15v-45l55 25v35l40-10v-60l30 15v45l50-20v-55l45 25v50l25-10v-30l40 15v25H0Z"/>
-          </svg>
-        </div>
+        <!-- Poster paints immediately; JS attaches the right video source for
+             the viewport, and skips it entirely on reduced-motion or Save-Data. -->
+        <video
+          class="hero-video"
+          id="hero-video"
+          poster="assets/hero-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          tabindex="-1"
+          data-desktop-webm="assets/hero.webm"
+          data-desktop-mp4="assets/hero.mp4"
+          data-mobile-webm="assets/hero-mobile.webm"
+          data-mobile-mp4="assets/hero-mobile.mp4"
+        ></video>
         <div class="hero-vignette"></div>
       </div>
 
@@ -223,5 +236,6 @@
 
   <script src="js/main.js"></script>
   <script src="js/reveal.js"></script>
+  <script src="js/hero-video.js"></script>
 </body>
 </html>

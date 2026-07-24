@@ -384,50 +384,42 @@ textarea:focus-visible,
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(
-    180deg,
-    #f3c98f 0%,
-    #e2916b 22%,
-    #a85b6b 42%,
-    #5c3a5e 62%,
-    #2a2140 80%,
-    #14101f 100%
-  );
+  /* Warm fallback tone behind the poster/video so there is never a white
+     flash before the first paint. */
+  background: #2a1d12;
 }
 
-.hero-scene::before {
-  /* soft glow of the setting sun */
-  content: "";
+.hero-video {
   position: absolute;
-  left: 50%;
-  top: 34%;
-  width: 46vmax;
-  height: 46vmax;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(255, 224, 178, 0.85) 0%, rgba(255, 224, 178, 0) 60%);
-  filter: blur(4px);
-}
-
-.hero-skyline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 46%;
-  z-index: 0;
-}
-
-.hero-skyline svg {
+  inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
+  object-fit: cover;
+  /* Poster and video share the same framing, so the swap is invisible. */
+  background: #2a1d12 url("../assets/hero-poster.jpg") center / cover no-repeat;
 }
 
 .hero-vignette {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(10, 8, 15, 0.35) 0%, rgba(10, 8, 15, 0) 30%, rgba(10, 8, 15, 0.15) 60%, rgba(8, 6, 12, 0.55) 100%);
+  /* Two-part scrim: a soft radial pool behind the centred headline for
+     contrast, plus top/bottom linear falloff so the nav and scroll cue
+     stay legible over the brightest parts of the footage. */
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 46%,
+      rgba(20, 12, 6, 0.55) 0%,
+      rgba(20, 12, 6, 0.34) 45%,
+      rgba(20, 12, 6, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(14, 9, 5, 0.55) 0%,
+      rgba(14, 9, 5, 0.12) 26%,
+      rgba(14, 9, 5, 0.12) 62%,
+      rgba(14, 9, 5, 0.68) 100%
+    );
   pointer-events: none;
 }
 
@@ -435,6 +427,7 @@ textarea:focus-visible,
   position: relative;
   z-index: 2;
   padding-top: var(--space-9);
+  padding-inline: var(--container-padding);
   max-width: 60rem;
 }
 
@@ -535,7 +528,13 @@ textarea:focus-visible,
 
 @media (max-width: 640px) {
   .hero-title {
-    font-size: clamp(2.25rem, 11vw, 3rem);
+    /* Sized so "BUILT TO ENDURE" clears the gutters on a 375px phone
+       instead of bleeding off both edges. */
+    font-size: clamp(1.9rem, 8.5vw, 3rem);
+  }
+
+  .hero-subtitle {
+    font-size: var(--text-base);
   }
 }
 
