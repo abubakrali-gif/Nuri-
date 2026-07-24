@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Asili Estates</title>
+  <meta name="description" content="Get in touch with Asili Estates, Nairobi — book a viewing, ask about a listing, or speak with our team." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="container">
+      <a class="brand" href="index.html">ASILI</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow">Get In Touch</p>
+        <h1 class="section-title">Let's find your address</h1>
+        <p class="section-lede">
+          Whether you're buying, letting or simply curious about the market,
+          our team responds within one business day.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="split" data-reveal>
+          <div>
+            <p class="eyebrow">Send a Message</p>
+            <h2 class="section-title" style="font-size:var(--text-3xl); margin-top:var(--space-4)">Enquiry Form</h2>
+            <form id="contact-form" class="form-grid" style="margin-top:var(--space-6)" novalidate>
+              <div class="form-field">
+                <label class="required" for="name">Full name</label>
+                <input type="text" id="name" name="name" autocomplete="name" required />
+              </div>
+              <div class="form-field">
+                <label class="required" for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" required />
+              </div>
+              <div class="form-field full">
+                <label class="required" for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" required />
+              </div>
+              <div class="form-field full">
+                <label for="interest">I'm interested in</label>
+                <select id="interest" name="interest">
+                  <option value="buying">Buying a home</option>
+                  <option value="letting">Letting a home</option>
+                  <option value="listing">Listing my property</option>
+                  <option value="general">General enquiry</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label class="required" for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+              <div class="form-field full">
+                <button type="submit" class="btn btn-primary">Send Message</button>
+                <p class="form-status" id="form-status" role="status" tabindex="-1" hidden></p>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <p class="eyebrow">Visit Us</p>
+            <h2 class="section-title" style="font-size:var(--text-3xl); margin-top:var(--space-4)">Our Office</h2>
+            <ul class="footer-links" style="margin-top:var(--space-5); color:var(--color-muted-foreground)">
+              <li>Riverside Drive, Nairobi, Kenya</li>
+              <li><a href="tel:+254700000000">+254 700 000 000</a></li>
+              <li><a href="mailto:hello@asiliestates.co.ke">hello@asiliestates.co.ke</a></li>
+              <li>Mon &ndash; Fri, 8:30am &ndash; 5:30pm &middot; Sat by appointment</li>
+            </ul>
+
+            <div class="map-placeholder" style="margin-top:var(--space-6)" role="img" aria-label="Placeholder map showing the Asili Estates office on Riverside Drive, Nairobi">
+              <div class="map-placeholder__grid"></div>
+              <div class="map-placeholder__pin"></div>
+              <span class="map-placeholder__label">Riverside Drive, Nairobi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="eyebrow" style="justify-content:center">Speak To Someone</p>
+          <h2 class="section-title">Your Nairobi team</h2>
+        </div>
+        <div class="team-strip" data-reveal-group>
+          <div class="team-card">
+            <div class="team-card__avatar ph-1">AK</div>
+            <div>
+              <p class="team-card__name">Amara Kones</p>
+              <p class="team-card__role">Principal Agent, Sales</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-card__avatar ph-2">DM</div>
+            <div>
+              <p class="team-card__name">David Mwangi</p>
+              <p class="team-card__role">Head of Lettings</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-card__avatar ph-4">FN</div>
+            <div>
+              <p class="team-card__name">Faith Njeri</p>
+              <p class="team-card__role">Client Relations</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">ASILI</p>
+          <p class="footer-tagline">
+            A Nairobi-based real estate house representing distinguished homes
+            across Kenya's most considered addresses.
+          </p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Reach Us</p>
+          <ul class="footer-links">
+            <li><a href="tel:+254700000000">+254 700 000 000</a></li>
+            <li><a href="mailto:hello@asiliestates.co.ke">hello@asiliestates.co.ke</a></li>
+            <li>Riverside Drive, Nairobi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Asili Estates. All rights reserved.</p>
+        <p>Placeholder content &mdash; pending brand assets</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/reveal.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

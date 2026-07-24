@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Properties — Asili Estates</title>
+  <meta name="description" content="Browse Asili Estates' current listings across Nairobi — Karen, Runda, Kilimani, Westlands, Lavington and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="container">
+      <a class="brand" href="index.html">ASILI</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html" aria-current="page">Properties</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow">Current Listings</p>
+        <h1 class="section-title">Properties across Nairobi</h1>
+        <p class="section-lede">
+          Nine addresses currently represented by Asili Estates, for sale and to
+          let. Filter by neighbourhood, listing type or minimum bedrooms.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <form id="property-filters" class="filters" aria-label="Filter properties">
+          <label>
+            Neighbourhood
+            <select name="location">
+              <option value="">All neighbourhoods</option>
+            </select>
+          </label>
+          <label>
+            Listing type
+            <select name="listingType">
+              <option value="">For sale &amp; to let</option>
+              <option value="sale">For sale</option>
+              <option value="rent">To let</option>
+            </select>
+          </label>
+          <label>
+            Minimum bedrooms
+            <select name="bedrooms">
+              <option value="">Any</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+              <option value="5">5+</option>
+            </select>
+          </label>
+          <label style="justify-content:flex-end">
+            <span class="visually-hidden">Reset filters</span>
+            <button type="reset" class="btn btn-ghost" style="min-height:44px">Reset</button>
+          </label>
+        </form>
+
+        <div class="property-grid" id="property-grid" aria-live="polite"></div>
+        <p class="filters-empty" id="filters-empty" hidden>
+          No properties match those filters yet. Try widening your search, or
+          <a href="contact.html">tell us what you're looking for</a> directly.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="property-dialog" id="property-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button type="button" class="dialog-close" aria-label="Close property details">&times;</button>
+      <div class="dialog-media" id="dialog-media"></div>
+      <div class="dialog-body">
+        <p class="dialog-price" id="dialog-price"></p>
+        <h2 id="dialog-title" style="margin-top:var(--space-2)"></h2>
+        <p class="property-card__location" id="dialog-location"></p>
+        <div class="dialog-meta">
+          <span id="dialog-bedrooms"></span>
+          <span id="dialog-bathrooms"></span>
+          <span id="dialog-size"></span>
+        </div>
+        <p class="dialog-description" id="dialog-description"></p>
+        <ul class="dialog-features" id="dialog-features"></ul>
+        <div class="dialog-actions">
+          <a class="btn btn-primary" id="dialog-enquire" href="contact.html">Enquire About This Home</a>
+          <a class="btn btn-ghost" href="tel:+254700000000">Call Us</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">ASILI</p>
+          <p class="footer-tagline">
+            A Nairobi-based real estate house representing distinguished homes
+            across Kenya's most considered addresses.
+          </p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Reach Us</p>
+          <ul class="footer-links">
+            <li><a href="tel:+254700000000">+254 700 000 000</a></li>
+            <li><a href="mailto:hello@asiliestates.co.ke">hello@asiliestates.co.ke</a></li>
+            <li>Riverside Drive, Nairobi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Asili Estates. All rights reserved.</p>
+        <p>Placeholder content &mdash; pending brand assets</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/reveal.js"></script>
+  <script src="js/properties.js"></script>
+</body>
+</html>
