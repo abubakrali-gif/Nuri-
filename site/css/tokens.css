@@ -15,6 +15,10 @@
   --color-accent: #b5732a;
   --color-accent-soft: #d9a45c;
   --color-on-accent: #ffffff;
+  /* The brand amber only reaches 3.8:1 on white, so small text and labels
+     use this darker step (5.2:1) instead. --color-accent stays for fills,
+     rules and display-size type, where 3:1 is the applicable threshold. */
+  --color-accent-ink: #9a5f22;
   --color-background: #faf8f5;
   --color-foreground: #2a1d12;
   --color-card: #ffffff;
@@ -102,6 +106,7 @@
   --color-on-secondary: #1c1917;
   --color-accent: #d4a039;
   --color-on-accent: #1c1917;
+  --color-accent-ink: #e0b264;
   --color-background: #14120f;
   --color-foreground: #f5f0e6;
   --color-card: #1e1b18;
@@ -124,6 +129,7 @@
     --color-on-secondary: #1c1917;
     --color-accent: #d4a039;
     --color-on-accent: #1c1917;
+    --color-accent-ink: #e0b264;
     --color-background: #14120f;
     --color-foreground: #f5f0e6;
     --color-card: #1e1b18;
