@@ -607,7 +607,9 @@ textarea:focus-visible,
   font-size: var(--text-base);
 }
 
-.split:nth-of-type(even) .split-media {
+/* Each .split sits alone inside its own section, so :nth-of-type() can't be
+   used to alternate — the flip is opt-in per panel instead. */
+.split--reverse .split-media {
   order: 2;
 }
 
@@ -779,6 +781,13 @@ textarea:focus-visible,
   color: var(--color-muted-foreground);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
+}
+
+/* A bare `display` declaration outranks the UA rule for [hidden], so filters
+   switched off in JS would otherwise stay on screen. */
+.filters label[hidden],
+.filters[hidden] {
+  display: none;
 }
 
 .filters-empty {
@@ -964,6 +973,23 @@ textarea:focus-visible,
   font-family: var(--font-display);
   font-size: var(--text-4xl);
   color: var(--color-accent-ink);
+}
+
+/* Neighbourhood strip — stands in for the stats row until real figures exist. */
+.areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+  text-align: center;
+}
+
+.areas li {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-foreground);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
 }
 
 .stats dd {
