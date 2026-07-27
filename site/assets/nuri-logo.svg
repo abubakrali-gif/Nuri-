@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 340.83 340">
+  <!-- Generator: Adobe Illustrator 29.6.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 9)  -->
+  <defs>
+    <style>
+      .st0 {
+        stroke-width: .1px;
+      }
+
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6 {
+        stroke: #966c2e;
+      }
+
+      .st0, .st1, .st5 {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .st0, .st2, .st3, .st4, .st6 {
+        fill: none;
+      }
+
+      .st1 {
+        fill-opacity: .6;
+      }
+
+      .st1, .st7, .st5 {
+        fill: #966c2e;
+      }
+
+      .st1, .st4, .st5 {
+        stroke-width: .8px;
+      }
+
+      .st8 {
+        fill: #ffb95c;
+        mix-blend-mode: soft-light;
+        opacity: .47;
+      }
+
+      .st2 {
+        stroke-opacity: .1;
+      }
+
+      .st2, .st3 {
+        stroke-width: .25px;
+      }
+
+      .st9, .st7 {
+        isolation: isolate;
+      }
+
+      .st3 {
+        stroke-opacity: .2;
+      }
+
+      .st7 {
+        font-family: Georgia-Bold, Georgia;
+        font-size: 48px;
+        font-weight: 700;
+        letter-spacing: .2em;
+      }
+
+      .st5 {
+        fill-opacity: .68;
+      }
+
+      .st10 {
+        fill: #2b2620;
+        font-family: ArialMT, Arial;
+        font-size: 11px;
+        letter-spacing: .38em;
+      }
+
+      .st6 {
+        stroke-opacity: .15;
+        stroke-width: .3px;
+      }
+    </style>
+  </defs>
+  <g class="st9">
+    <g id="Layer_1">
+      <g>
+        <polygon class="st5" points="170.41 65 104.41 169 170.41 149 170.41 65"/>
+        <polygon class="st1" points="170.41 64.98 236.41 168.98 170.41 148.98 170.41 64.98"/>
+        <line class="st4" x1="104.41" y1="169" x2="170.41" y2="149"/>
+        <line class="st4" x1="236.41" y1="169" x2="170.41" y2="149"/>
+        <g>
+          <line class="st0" x1="170.41" y1="189" x2="104.41" y2="169"/>
+          <line class="st0" x1="170.41" y1="189" x2="236.41" y2="169"/>
+        </g>
+        <line class="st6" x1="170.41" y1="65" x2="170.41" y2="149"/>
+        <line class="st3" x1="148.41" y1="100" x2="170.41" y2="91"/>
+        <line class="st2" x1="158.94" y1="82.98" x2="170.41" y2="78.5"/>
+        <line class="st3" x1="192.41" y1="100" x2="170.41" y2="91"/>
+        <line class="st2" x1="182.03" y1="82.98" x2="170.41" y2="78.5"/>
+        <line class="st3" x1="126.41" y1="135" x2="170.41" y2="120"/>
+        <line class="st3" x1="214.41" y1="135" x2="170.41" y2="120"/>
+        <polygon class="st8" points="170.41 65 182.03 82.98 170.41 78.5 159.41 82.98 170.41 65"/>
+        <text class="st7" transform="translate(85.7 240.29)"><tspan x="0" y="0">NŪRĪ</tspan></text>
+        <g class="st9">
+          <text class="st10" transform="translate(100.1 260.18)"><tspan x="0" y="0">DEVELOPMENTS</tspan></text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
