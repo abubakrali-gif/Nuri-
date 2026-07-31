@@ -41,8 +41,11 @@
         opacity: .47;
       }
 
+      /* Matched to .st1's .6 opacity — the source file shades this face
+         darker (.68) to fake a 3D fold; flattened to one uniform tone
+         per instruction not to use the darker face. */
       .st5 {
-        fill-opacity: .68;
+        fill-opacity: .6;
       }
 
       .st6 {
