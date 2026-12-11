@@ -113,6 +113,20 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; text
 .about-body { max-width: 40rem; display: grid; gap: 1.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
 .about-body strong { color: var(--ink); font-weight: 500; }
 
+/* Founders */
+.team-section { margin-top: 6rem; }
+.team-title { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 400; }
+.team { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+.person-photo {
+  aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; margin-bottom: 1.25rem;
+  background: var(--stone) linear-gradient(160deg, #ece5d4, #ddd3ba);
+}
+.person-photo span { font-family: var(--serif); font-size: 3rem; letter-spacing: .08em; color: var(--gold-ink); }
+.person-photo img { width: 100%; height: 100%; object-fit: cover; }
+.person h3 { font-size: 1.6rem; font-weight: 500; margin-bottom: .35rem; }
+.person-meta { font-size: .7rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 780px) { .team { grid-template-columns: 1fr; gap: 3rem; } .team-section { margin-top: 4.5rem; } .person-photo { max-width: 300px; } }
+
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
 .contact-item { margin-bottom: 2rem; }
 .label { font-size: .7rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
