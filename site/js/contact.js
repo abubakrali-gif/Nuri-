@@ -1,35 +1,15 @@
-// Contact form: client-side only (no backend wired up yet). Pre-fills the
-// message when arriving from a property "Enquire" link, validates on
-// submit, and shows an inline confirmation instead of posting anywhere.
+// Contact form: no backend yet, so submitting opens the visitor's email app, pre-filled.
 (function () {
   "use strict";
-
-  const form = document.getElementById("contact-form");
-  const status = document.getElementById("form-status");
+  var form = document.getElementById("contact-form");
   if (!form) return;
-
-  const params = new URLSearchParams(window.location.search);
-  const property = params.get("property");
-  if (property) {
-    const messageField = form.querySelector("#message");
-    if (messageField && !messageField.value) {
-      messageField.value = `I'd like more information about "${property}".`;
-    }
-  }
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    // No backend is connected yet — this is where a real submission
-    // (fetch to an API, mailto service, etc.) would be wired in.
-    status.hidden = false;
-    status.textContent = "Thank you — we've received your message and will be in touch within one business day.";
-    form.reset();
-    status.focus();
+  var note = document.getElementById("form-note");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var d = new FormData(form);
+    var body = d.get("message") + "\n\n" + d.get("name") + "\n" + d.get("email");
+    location.href = "mailto:" + form.dataset.to + "?subject=" + encodeURIComponent("Website enquiry from " + d.get("name")) + "&body=" + encodeURIComponent(body);
+    note.textContent = "Opening your email app. If nothing happens, write to " + form.dataset.to + ".";
   });
 })();
