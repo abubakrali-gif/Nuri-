@@ -8,6 +8,7 @@
   var video = document.getElementById("hero-video");
   if (!video) return;
   var box = video.parentElement;
+  var hero = video.closest(".hero");
   var CLIPS = {
     landscape: { webm: "assets/video/hero-landscape.webm", mp4: "assets/video/hero-landscape.mp4", poster: "assets/video/hero-landscape-poster.jpg" },
     portrait: { webm: "assets/video/hero-portrait.webm", mp4: "assets/video/hero-portrait.mp4", poster: "assets/video/hero-portrait-poster.jpg" }
@@ -37,6 +38,8 @@
     });
     video.poster = c.poster;
     box.classList.add("has-video");
+    hero.classList.add("hero--video");
+    document.body.classList.add("on-video");
     video.load();
     var p = video.play(); if (p && p.catch) p.catch(function () {});
   }
