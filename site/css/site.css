@@ -112,10 +112,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; text
 
 /* While the hero video plays: light even darkening, gold NURI, everything else white */
 .hero--video .hero-wash { background: linear-gradient(180deg, rgba(20,16,12,.32), rgba(20,16,12,.12) 28%, rgba(20,16,12,.12) 68%, rgba(20,16,12,.38)); }
-/* Scroll story: outdoor video, then the indoor photo fades in over it while the
+/* Scroll story (two screen-heights of scrolling): outdoor video, then the indoor photo fades in over it while the
    content stays put. --p is scroll progress (0-1); --q is the quick colour switch
    in the middle of it. Both are set by js/hero-video.js. */
-.hero--video { height: 200svh; }
+.hero--video { height: 300svh; }
 .hero--video .hero-stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
 .hero--video .hero-indoor { display: block; position: absolute; inset: 0; z-index: -1; opacity: var(--p, 0); background: #d9c9ac url("../assets/img/hero.jpg") center 30% / cover no-repeat; }
 .hero--video .hero-indoor::after {
