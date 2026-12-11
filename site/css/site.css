@@ -88,7 +88,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; text
 .btn--ghost { background: transparent; border-color: var(--ink); }
 
 /* ---------- Hero (home) ---------- */
-.hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; isolation: isolate; padding: 7rem var(--pad) 6rem; }
+.hero { position: relative; }
+.hero-stage { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; isolation: isolate; overflow: hidden; padding: 7rem var(--pad) 6rem; }
+.hero-indoor { display: none; }
+.lockups { display: grid; justify-items: center; }
+.lockups > .hero-lockup { grid-area: 1 / 1; }
 .hero-photo { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: #d9c9ac url("../assets/img/hero.jpg") center 30% / cover no-repeat; }
 .hero-photo.has-video { background-image: none; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -99,7 +103,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; text
     radial-gradient(ellipse 80% 60% at 50% 35%, rgba(245,241,232,.35), transparent 62%),
     linear-gradient(180deg, rgba(247,243,234,.72), rgba(239,232,216,.62) 45%, rgba(232,223,201,.84));
 }
-.hero-lockup { width: min(340px, 70vw); margin: 0 auto 2.5rem; filter: drop-shadow(0 2px 10px rgba(43,38,32,.3)); }
+.hero-lockup { width: min(340px, 70vw); margin: 0 0 2.5rem; filter: drop-shadow(0 2px 10px rgba(43,38,32,.3)); }
 .hero-lockup--video { display: none; }
 
 /* Home hero call to action: text link, no box */
@@ -108,17 +112,33 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; text
 
 /* While the hero video plays: light even darkening, gold NURI, everything else white */
 .hero--video .hero-wash { background: linear-gradient(180deg, rgba(20,16,12,.32), rgba(20,16,12,.12) 28%, rgba(20,16,12,.12) 68%, rgba(20,16,12,.38)); }
-.hero--video .hero-lockup--photo { display: none; }
-.hero--video .hero-lockup--video { display: block; filter: drop-shadow(0 2px 12px rgba(0,0,0,.35)); }
-.hero--video .hero-tagline { color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,.45); }
-.hero--video .btn { color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.4); }
-.hero--video .btn:hover { color: #e8cf9f; }
-.hero--video .scroll-cue { background: linear-gradient(#fff, transparent); }
+/* Scroll story: outdoor video, then the indoor photo fades in over it while the
+   content stays put. --p is scroll progress (0-1); --q is the quick colour switch
+   in the middle of it. Both are set by js/hero-video.js. */
+.hero--video { height: 200svh; }
+.hero--video .hero-stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
+.hero--video .hero-indoor { display: block; position: absolute; inset: 0; z-index: -1; opacity: var(--p, 0); background: #d9c9ac url("../assets/img/hero.jpg") center 30% / cover no-repeat; }
+.hero--video .hero-indoor::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 35%, rgba(245,241,232,.35), transparent 62%),
+    linear-gradient(180deg, rgba(247,243,234,.72), rgba(239,232,216,.62) 45%, rgba(232,223,201,.84));
+}
+.hero--video .hero-lockup { display: block; height: auto; }
+.hero--video .hero-lockup--video { opacity: calc(1 - var(--q, 0)); filter: drop-shadow(0 2px 12px rgba(0,0,0,.35)); }
+.hero--video .hero-lockup--photo { opacity: var(--q, 0); }
+.hero--video .hero-tagline, .hero--video .btn {
+  color: #fff;
+  color: color-mix(in srgb, var(--ink) calc(var(--q, 0) * 100%), #fff);
+  text-shadow: 0 1px 14px rgba(0,0,0,calc(.45 * (1 - var(--q, 0))));
+}
+.hero--video .btn:hover { color: var(--gold-ink); }
+.hero--video .scroll-cue { background: linear-gradient(#fff, transparent); opacity: calc(1 - var(--p, 0)); }
 body.on-video .nav:not(.is-scrolled) .brand-default { display: none; }
 body.on-video .nav:not(.is-scrolled) .brand-video { display: block; }
 body.on-video .nav:not(.is-scrolled) .nav-links a { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
 body.on-video .nav:not(.is-scrolled) .nav-toggle { color: #fff; border-color: #fff; }
-@media (orientation: landscape) { .hero--video .hero-lockup--video { width: min(333px, 30vw); height: auto; } }
+@media (orientation: landscape) { .hero--video .hero-lockup { width: min(333px, 30vw); } }
 @media (max-width: 760px) {
   body.on-video .nav:not(.is-scrolled) .nav-links.open a { color: var(--ink); text-shadow: none; }
   body.on-video .nav:not(.is-scrolled) .nav-links.open a[aria-current="page"] { color: var(--gold-ink); }
@@ -227,7 +247,7 @@ dialog.card::backdrop { background: rgba(43, 38, 32, .55); }
 /* ---------- Motion ---------- */
 [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 [data-reveal].in { opacity: 1; transform: none; }
-.hero-lockup, .hero-tagline, .hero .btn { animation: rise .9s var(--ease) both; }
+.lockups, .hero-tagline, .hero .btn { animation: rise .9s var(--ease) both; }
 .hero-tagline { animation-delay: .15s; } .hero .btn { animation-delay: .3s; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 @media (prefers-reduced-motion: reduce) {

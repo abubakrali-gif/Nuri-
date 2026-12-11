@@ -24,17 +24,23 @@
 </header>
 <main id="main">
 <section class="hero">
-  <div class="hero-photo" aria-hidden="true">
-    <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="hero-stage">
+    <div class="hero-photo" aria-hidden="true">
+      <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="hero-wash"></div>
+    <!-- Indoor photo that fades in over the video as the visitor scrolls (video mode only). -->
+    <div class="hero-indoor" aria-hidden="true"></div>
+    <div>
+      <div class="lockups">
+        <img class="hero-lockup hero-lockup--photo" src="assets/nuri-wordmark.svg" alt="Nuri Developments" width="250" height="100">
+        <img class="hero-lockup hero-lockup--video" src="assets/nuri-wordmark-hero.svg" alt="" width="250" height="100">
+      </div>
+      <p class="hero-tagline">Unique properties, developed with a local identity and a commitment to sustainability, a home you belong in.</p>
+      <a class="btn" href="contact.html">Get in touch</a>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"></span>
   </div>
-  <div class="hero-wash"></div>
-  <div>
-    <img class="hero-lockup hero-lockup--photo" src="assets/nuri-wordmark.svg" alt="Nuri Developments" width="250" height="100">
-    <img class="hero-lockup hero-lockup--video" src="assets/nuri-wordmark-hero.svg" alt="Nuri Developments" width="250" height="100">
-    <p class="hero-tagline">Unique properties, developed with a local identity and a commitment to sustainability, a home you belong in.</p>
-    <a class="btn" href="contact.html">Get in touch</a>
-  </div>
-  <span class="scroll-cue" aria-hidden="true"></span>
 </section>
 </main>
 <footer class="footer"><span>&copy; 2026 Nuri Developments</span><span>Nairobi, Kenya</span></footer>

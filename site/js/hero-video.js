@@ -1,6 +1,7 @@
 // Hero background video.
 // Landscape clip on wide screens, portrait clip on tall ones. Add ?hero=landscape,
 // ?hero=portrait or ?hero=photo to the URL to force one for comparison.
+// While a clip plays, scrolling fades the indoor photo in over it (see .hero--video in site.css).
 // The video only downloads when it's going to play: reduced motion, Save-Data and
 // slow connections keep the still photo.
 (function () {
@@ -45,6 +46,22 @@
   }
 
   load();
+
+  // Scroll progress through the hero drives the outdoor-to-indoor crossfade.
+  var ticking = false;
+  function progress() {
+    ticking = false;
+    var run = hero.offsetHeight - window.innerHeight;
+    var p = run > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / run)) : 0;
+    var q = Math.min(1, Math.max(0, (p - 0.45) / 0.15));
+    hero.style.setProperty("--p", p.toFixed(3));
+    hero.style.setProperty("--q", q.toFixed(3));
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  progress();
+
   if (portraitMq.addEventListener) portraitMq.addEventListener("change", load);
 
   // Don't decode video that's scrolled out of view.
