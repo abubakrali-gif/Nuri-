@@ -42,7 +42,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; text
   padding: 1.5rem var(--pad);
   transition: background-color .35s var(--ease), padding .35s var(--ease), box-shadow .35s var(--ease);
 }
-.nav.is-scrolled {
+.nav.is-scrolled, .nav.is-solid {
   padding-block: .85rem; background: rgba(245, 241, 232, 0.88);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line);
 }

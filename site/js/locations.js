@@ -54,6 +54,7 @@
       var hero = document.getElementById("prop-hero");
       if (p.photo) {
         hero.classList.add("has-photo");
+        document.querySelector(".nav").classList.add("is-solid");
         hero.style.backgroundImage = "linear-gradient(0deg, rgba(43,38,32,.78), rgba(43,38,32,.12)), url(\"" + p.photo + "\")";
       }
       document.getElementById("prop-tag").textContent = p.area;
